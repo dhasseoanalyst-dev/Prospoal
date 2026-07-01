@@ -1,0 +1,612 @@
+<!-- Growth Strategist — Interactive Proposal Experience
+     Prepared for a Sydney premium car detailing client (pre-launch).
+     Replace [BRACKETED] tokens and image-placeholder blocks with real assets. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Growth Plan — Growth Strategist</title>
+<script>document.documentElement.className += ' js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0a0c11; --bg2:#0f1219; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.14);
+  --ink:#f3f6fb; --mut:#99a3b4; --mut2:#727c8e;
+  --a1:#4f8cff; --a2:#36e0d4; --acc:#5b9bff;
+  --glassblur:saturate(160%) blur(14px);
+  --shadow:0 18px 50px -20px rgba(0,0,0,.7);
+  --r:22px;
+  --maxw:560px;
+}
+html[data-theme="light"]{
+  --bg:#f7f9fc; --bg2:#eef2f8; --card:rgba(12,18,32,.025); --card2:#ffffff;
+  --line:rgba(10,20,40,.10); --line2:rgba(10,20,40,.16);
+  --ink:#0c1320; --mut:#56617a; --mut2:#7c8699;
+  --acc:#2f6df0; --a1:#2f6df0; --a2:#10b8c8;
+  --shadow:0 20px 44px -22px rgba(20,40,90,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Hanken Grotesk",ui-sans-serif,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px; line-height:1.55; letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  transition:background .5s ease,color .5s ease;
+}
+h1,h2,h3{font-family:"Bricolage Grotesque",ui-sans-serif,sans-serif; font-weight:700; line-height:1.08; letter-spacing:-.02em; margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 22px}
+
+/* ---------- atmosphere ---------- */
+.glow{position:fixed; inset:0; z-index:-2; pointer-events:none; overflow:hidden}
+.glow::before,.glow::after{content:""; position:absolute; border-radius:50%; filter:blur(70px); opacity:.5}
+.glow::before{width:60vw;height:60vw; top:-15vw; right:-20vw; background:radial-gradient(circle,var(--a1),transparent 65%); opacity:.30}
+.glow::after{width:55vw;height:55vw; bottom:5vh; left:-25vw; background:radial-gradient(circle,var(--a2),transparent 65%); opacity:.20}
+html[data-theme="light"] .glow::before{opacity:.16}
+html[data-theme="light"] .glow::after{opacity:.13}
+.grain{position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+
+/* ---------- top progress + nav ---------- */
+.topbar{position:fixed; top:0; left:0; right:0; z-index:60;
+  backdrop-filter:var(--glassblur); -webkit-backdrop-filter:var(--glassblur);
+  background:color-mix(in srgb,var(--bg) 72%, transparent); border-bottom:1px solid var(--line)}
+.progress{height:3px; width:0%; background:linear-gradient(90deg,var(--a1),var(--a2)); transition:width .15s linear}
+.navrow{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 18px; max-width:var(--maxw); margin:0 auto}
+.brand{font-family:"Bricolage Grotesque"; font-weight:700; font-size:15px; letter-spacing:-.01em; display:flex; align-items:center; gap:8px}
+.brand .dot{width:9px;height:9px;border-radius:50%; background:linear-gradient(135deg,var(--a1),var(--a2)); box-shadow:0 0 12px var(--a2)}
+.navright{display:flex; align-items:center; gap:8px}
+.pct{font-size:12px; color:var(--mut); font-variant-numeric:tabular-nums; min-width:34px; text-align:right}
+.tog{width:34px;height:34px;border-radius:50%; border:1px solid var(--line2); background:var(--card2); color:var(--ink); cursor:pointer; font-size:14px; display:grid; place-items:center; transition:.25s}
+.tog:hover{border-color:var(--acc)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex; align-items:center; gap:9px; justify-content:center;
+  padding:16px 24px; border-radius:999px; font-weight:600; font-size:16px; text-decoration:none;
+  border:1px solid transparent; cursor:pointer; transition:transform .2s ease, box-shadow .25s ease, background .25s; width:100%}
+.btn-primary{background:linear-gradient(135deg,var(--a1),var(--a2)); color:#04121f; box-shadow:0 14px 34px -12px color-mix(in srgb,var(--a1) 70%,transparent)}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 20px 40px -12px color-mix(in srgb,var(--a1) 80%,transparent)}
+.btn-ghost{background:var(--card2); color:var(--ink); border:1px solid var(--line2)}
+.btn-ghost:hover{border-color:var(--acc); transform:translateY(-2px)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* floating CTA */
+.float{position:fixed; left:0; right:0; bottom:0; z-index:55; padding:14px 22px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,var(--bg) 55%,transparent); transform:translateY(140%); transition:transform .4s cubic-bezier(.2,.8,.2,1); pointer-events:none}
+.float.show{transform:translateY(0); pointer-events:auto}
+.float .inner{max-width:var(--maxw); margin:0 auto}
+
+/* ---------- sections ---------- */
+section{padding:64px 0; position:relative}
+.eyebrow{font-size:12.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--acc); display:inline-flex; align-items:center; gap:8px; margin-bottom:16px}
+.eyebrow::before{content:""; width:22px;height:1px; background:var(--acc); opacity:.6}
+h2.sec{font-size:30px; margin-bottom:14px}
+.lead{color:var(--mut); font-size:17px; margin-bottom:8px}
+.kicker{color:var(--mut2); font-size:13.5px; text-transform:uppercase; letter-spacing:.12em; margin-top:54px; text-align:center}
+
+/* reveal */
+.r{opacity:1; transform:none}
+html.js .r{opacity:0; transform:translateY(26px); transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .r.in{opacity:1; transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* cards */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px;
+  backdrop-filter:var(--glassblur); -webkit-backdrop-filter:var(--glassblur)}
+.stack>*{margin-top:14px}.stack>*:first-child{margin-top:0}
+.ico{width:42px;height:42px;border-radius:13px; display:grid; place-items:center; font-size:20px;
+  background:color-mix(in srgb,var(--acc) 16%,transparent); border:1px solid var(--line2); margin-bottom:14px}
+.cardttl{font-family:"Bricolage Grotesque"; font-weight:600; font-size:18px; margin-bottom:6px}
+.cardtxt{color:var(--mut); font-size:15.5px}
+
+/* hero */
+.hero{padding:120px 0 40px; min-height:92vh; display:flex; flex-direction:column; justify-content:center}
+.tag{display:inline-flex; gap:8px; align-items:center; align-self:flex-start; padding:7px 14px; border-radius:999px; border:1px solid var(--line2); background:var(--card2); font-size:12.5px; color:var(--mut); margin-bottom:22px; letter-spacing:.04em}
+.tag b{color:var(--ink); font-weight:600}
+.hero h1{font-size:clamp(38px,11vw,58px); font-weight:800; letter-spacing:-.03em}
+.sweep{position:relative; background:linear-gradient(120deg,var(--ink) 0 40%, #ffffff 50%, var(--ink) 60% 100%); background-size:280% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:sweep 4.5s ease-in-out infinite}
+html[data-theme="light"] .sweep{background:linear-gradient(120deg,var(--ink) 0 42%, var(--acc) 50%, var(--ink) 58% 100%); background-size:280% 100%; -webkit-background-clip:text; background-clip:text}
+@keyframes sweep{0%{background-position:130% 0}55%,100%{background-position:-30% 0}}
+.hero .sub{color:var(--mut); font-size:18px; margin:22px 0 30px; max-width:30ch}
+.scrollcue{margin-top:34px; color:var(--mut2); font-size:13px; display:flex; gap:9px; align-items:center}
+.scrollcue .m{width:20px;height:32px;border:1.5px solid var(--line2); border-radius:12px; position:relative}
+.scrollcue .m::after{content:"";position:absolute; left:50%; top:7px; width:3px;height:6px;border-radius:2px; background:var(--acc); transform:translateX(-50%); animation:md 1.6s infinite}
+@keyframes md{0%{opacity:0;top:7px}30%{opacity:1}60%{opacity:1;top:15px}100%{opacity:0;top:15px}}
+
+/* stat */
+.statgrid{display:grid; grid-template-columns:1fr 1fr; gap:13px}
+.stat{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px 18px}
+.stat .n{font-family:"Bricolage Grotesque"; font-weight:700; font-size:33px; letter-spacing:-.02em;
+  background:linear-gradient(135deg,var(--ink),var(--acc)); -webkit-background-clip:text; background-clip:text; color:transparent; font-variant-numeric:tabular-nums}
+.stat .l{color:var(--mut); font-size:13.5px; margin-top:5px; line-height:1.35}
+
+/* placeholder media */
+.ph{border:1.5px dashed var(--line2); border-radius:16px; min-height:128px; display:grid; place-items:center; text-align:center;
+  color:var(--mut2); font-size:13px; padding:18px; background:repeating-linear-gradient(135deg,transparent 0 11px,var(--card) 11px 22px)}
+.ph b{display:block; color:var(--mut); font-size:13.5px; margin-bottom:3px; font-weight:600}
+
+/* compare */
+.vs{display:grid; grid-template-columns:1fr; gap:13px}
+.vs .col{border-radius:18px; padding:20px; border:1px solid var(--line)}
+.vs .you{background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 14%,transparent),transparent); border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
+.vs .them{background:var(--card)}
+.vs .h{font-size:13px; text-transform:uppercase; letter-spacing:.1em; color:var(--mut2); margin-bottom:12px}
+.vs .you .h{color:var(--acc)}
+.li{display:flex; gap:11px; align-items:flex-start; font-size:15px; margin-top:11px; color:var(--ink)}
+.li:first-of-type{margin-top:0}
+.li .ck{flex:0 0 auto; width:20px;height:20px;border-radius:50%; display:grid;place-items:center; font-size:12px; margin-top:2px}
+.ck.g{background:color-mix(in srgb,var(--a2) 22%,transparent); color:var(--a2)}
+.ck.r{background:rgba(255,120,120,.16); color:#ff9a9a}
+html[data-theme="light"] .ck.r{color:#d9534f;background:rgba(217,83,79,.12)}
+.li.mut{color:var(--mut)}
+
+/* timeline */
+.tl{position:relative; padding-left:8px}
+.tl .line{position:absolute; left:19px; top:8px; bottom:8px; width:2px; background:var(--line2); overflow:hidden}
+.tl .line .fill{position:absolute; top:0; left:0; right:0; height:0%; background:linear-gradient(var(--a1),var(--a2)); transition:height .1s linear}
+.step{position:relative; padding:0 0 26px 50px}
+.step:last-child{padding-bottom:0}
+.step .num{position:absolute; left:0; top:0; width:40px;height:40px;border-radius:50%; display:grid;place-items:center;
+  font-family:"Bricolage Grotesque"; font-weight:700; font-size:14px; background:var(--bg2); border:1px solid var(--line2); color:var(--mut)}
+.step.in .num{border-color:var(--acc); color:var(--acc); box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 14%,transparent)}
+.step .wk{font-family:"Bricolage Grotesque"; font-weight:600; font-size:16.5px; margin-bottom:4px}
+.step .ds{color:var(--mut); font-size:15px}
+
+/* content example cards */
+.reel{border-radius:20px; border:1px solid var(--line); overflow:hidden; background:var(--card)}
+.reel .top{padding:16px 18px; display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--line)}
+.reel .tagn{font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--acc); font-weight:600}
+.reel .body{padding:18px}
+.reel .row{margin-top:13px}.reel .row:first-child{margin-top:0}
+.reel .lab{font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mut2); margin-bottom:3px}
+.reel .val{font-size:15.5px; color:var(--ink)}
+.reel .val.q{color:var(--ink); font-weight:500}
+
+/* transformation */
+.trans{display:grid; grid-template-columns:1fr; gap:13px}
+.trans .box{border-radius:18px; padding:20px; border:1px solid var(--line)}
+.trans .now{background:var(--card)}
+.trans .fut{background:linear-gradient(160deg,color-mix(in srgb,var(--a2) 13%,transparent),transparent); border-color:color-mix(in srgb,var(--a2) 32%,transparent)}
+.trans .t{font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:13px;color:var(--mut2)}
+.trans .fut .t{color:var(--a2)}
+.arrowdown{text-align:center; color:var(--acc); font-size:22px; margin:2px 0}
+
+/* pricing */
+.price{border-radius:22px; border:1px solid var(--line); padding:24px; background:var(--card); position:relative; overflow:hidden}
+.price.best{border-color:color-mix(in srgb,var(--acc) 55%,transparent); background:linear-gradient(165deg,color-mix(in srgb,var(--a1) 12%,transparent),var(--card))}
+.price.best::before{content:"RECOMMENDED"; position:absolute; top:14px; right:-34px; transform:rotate(45deg); background:linear-gradient(135deg,var(--a1),var(--a2)); color:#04121f; font-size:10.5px; font-weight:700; letter-spacing:.1em; padding:5px 40px}
+.price .pn{font-family:"Bricolage Grotesque"; font-weight:700; font-size:21px}
+.price .pd{color:var(--mut); font-size:14px; margin-top:2px}
+.price .amt{margin:16px 0 4px; display:flex; align-items:baseline; gap:6px}
+.price .amt .cur{font-size:20px; color:var(--mut)}
+.price .amt .big{font-family:"Bricolage Grotesque"; font-weight:800; font-size:40px; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.price .amt .per{font-size:14px; color:var(--mut)}
+.price .note{font-size:13px; color:var(--a2); margin-bottom:14px; min-height:18px}
+.price ul{list-style:none; margin:14px 0 0; padding:0}
+.price li{display:flex; gap:10px; font-size:14.5px; color:var(--ink); margin-top:10px; align-items:flex-start}
+.price li svg{flex:0 0 auto;margin-top:3px}
+.price li.off{color:var(--mut2)}
+
+/* faq */
+.faq{border-bottom:1px solid var(--line)}
+.faq:first-of-type{border-top:1px solid var(--line)}
+.faq button{all:unset; display:flex; justify-content:space-between; gap:14px; align-items:center; width:100%; cursor:pointer; padding:18px 2px; font-size:16.5px; font-weight:500}
+.faq .q .pl{transition:transform .3s; color:var(--acc); font-size:22px; flex:0 0 auto}
+.faq.open .pl{transform:rotate(45deg)}
+.faq .a{max-height:0; overflow:hidden; transition:max-height .35s ease; color:var(--mut); font-size:15.5px}
+.faq .a .inner{padding:0 2px 18px}
+
+/* final */
+.final{text-align:center; padding-bottom:130px}
+.final h2{font-size:34px; margin-bottom:14px}
+.urg{display:inline-flex; gap:8px; align-items:center; font-size:13px; color:var(--mut); border:1px solid var(--line2); border-radius:999px; padding:8px 15px; margin:22px auto 0; background:var(--card2)}
+.urg .ping{width:8px;height:8px;border-radius:50%;background:var(--a2);box-shadow:0 0 0 0 var(--a2);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a2) 60%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+.foot{border-top:1px solid var(--line); padding:30px 0 40px; color:var(--mut2); font-size:13px; text-align:center}
+.cta-inline{margin-top:30px}
+
+@media(min-width:600px){
+  .vs,.trans{grid-template-columns:1fr 1fr}
+  .arrowdown{display:none}
+  .cta-row{display:flex;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+  html.js .r{opacity:1;transform:none}
+  .sweep{background:var(--ink);-webkit-background-clip:text;background-clip:text}
+}
+</style>
+
+<div class="glow"></div><div class="grain"></div>
+
+<!-- TOP BAR + PROGRESS -->
+<div class="topbar">
+  <div class="progress" id="prog"></div>
+  <div class="navrow">
+    <div class="brand"><span class="dot"></span>Growth Strategist</div>
+    <div class="navright">
+      <span class="pct" id="pct">0%</span>
+      <button class="tog" id="tog" aria-label="Toggle theme">☾</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- 1. WELCOME / HERO -->
+<section class="hero" id="top">
+  <span class="tag r">Prepared exclusively for <b>your mobile detailing business</b></span>
+  <h1 class="r d1">Let's make your detailing the brand <span class="sweep">Sydney can't scroll past.</span></h1>
+  <p class="sub r d2">A growth plan built around your business and your market — not a template, not a copy-paste pitch.</p>
+  <p class="r d2" style="font-size:13px;color:var(--mut2);margin:-8px 0 28px;max-width:36ch">Your brand name isn't locked in yet — so wherever this says "your business," just picture your name in its place.</p>
+  <a href="#summary" class="btn btn-primary r d3" style="max-width:260px">See what we found <span class="arr">→</span></a>
+  <div class="scrollcue r d4"><span class="m"></span> Scroll to begin</div>
+</section>
+
+<!-- 3. EXECUTIVE SUMMARY -->
+<section id="summary">
+  <div class="eyebrow r">In the next 3 minutes</div>
+  <h2 class="sec r">Here's what you're about to see.</h2>
+  <p class="lead r" style="margin-bottom:26px">Four short stops. By the end, you'll know exactly how we'd grow your mobile detailing business — and what it costs.</p>
+  <div class="stack">
+    <div class="card r"><div class="cardttl">1 · Your market</div><div class="cardtxt">Where Sydney detailing stands right now, and the gap nobody's filling.</div></div>
+    <div class="card r d1"><div class="cardttl">2 · What we found</div><div class="cardtxt">Your opportunities, your edge, and the wins sitting in plain sight.</div></div>
+    <div class="card r d2"><div class="cardttl">3 · The system</div><div class="cardtxt">How we turn attention into enquiries — with you only filming.</div></div>
+    <div class="card r d3"><div class="cardttl">4 · The investment</div><div class="cardtxt">Three simple plans. One clear recommendation.</div></div>
+  </div>
+</section>
+
+<!-- 4. MARKET -->
+<section id="market">
+  <div class="eyebrow r">Your market</div>
+  <h2 class="sec r">Sydney is crowded — but wide open.</h2>
+  <p class="lead r" style="margin-bottom:24px">Plenty of detailers. Almost none with a real brand. That's the opening.</p>
+  <div class="statgrid r d1">
+    <div class="stat"><div class="n" data-target="1683">0</div><div class="l">detailing businesses in Australia — highly fragmented, no clear leader</div></div>
+    <div class="stat"><div class="n" data-target="122" data-suffix="+">0</div><div class="l">detailers reviewed in Sydney alone</div></div>
+    <div class="stat"><div class="n" data-target="10" data-suffix="%">0</div><div class="l">yearly growth in premium detailing demand</div></div>
+    <div class="stat"><div class="n" data-prefix="$" data-target="2490" data-suffix="+">0</div><div class="l">typical top-end package price in Sydney</div></div>
+  </div>
+  <div class="card r d2" style="margin-top:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 12%,transparent),transparent);border-color:color-mix(in srgb,var(--acc) 30%,transparent)">
+    <div class="cardtxt" style="color:var(--ink);font-size:16px">Here's the catch: nearly every detailer says the same three things — "experienced," "premium products," "ceramic coating." <b style="color:var(--acc)">The market competes on words, not brand.</b> Show up with strategic video and you stand out instantly.</div>
+  </div>
+  <p class="kicker r">Now — what does that mean for you?</p>
+</section>
+
+<!-- 5. WHAT WE FOUND -->
+<section id="found">
+  <div class="eyebrow r">What we found</div>
+  <h2 class="sec r">You're launching with a clean slate. Use it.</h2>
+  <p class="lead r" style="margin-bottom:24px">A brand-new presence isn't a weakness — it's a chance to launch sharper than detailers who've been posting randomly for years.</p>
+
+  <div class="stack">
+    <div class="ph r d1"><span><b>[ Your website screenshot ]</b>Drop in once the site is live</span></div>
+    <div class="ph r d2"><span><b>[ Your Instagram screenshot ]</b>Add once the profile is set up</span></div>
+  </div>
+
+  <div class="stack" style="margin-top:22px">
+    <div class="card r"><div class="ico">✦</div><div class="cardttl">The edge you already have</div><div class="cardtxt">A fresh brand can be designed for video from day one — clean look, clear positioning, consistent voice. Most competitors are stuck retrofitting.</div></div>
+    <div class="card r d1"><div class="ico">⚡</div><div class="cardttl">Quick wins waiting</div><div class="cardtxt">Before/after transformations and result reels are some of the most shareable content online — and you make them every day. As a mobile detailer, "we come to you" is a hook of its own.</div></div>
+    <div class="card r d2"><div class="ico">◎</div><div class="cardttl">The missed opportunity</div><div class="cardtxt">Buyers in Sydney are already searching detailing on Reels and TikTok. Without content, you're invisible at the exact moment they're choosing who to trust.</div></div>
+  </div>
+</section>
+
+<!-- 6. COMPETITORS -->
+<section id="competitors">
+  <div class="eyebrow r">Competitor analysis</div>
+  <h2 class="sec r">Why their posts work — and where they slip.</h2>
+  <p class="lead r" style="margin-bottom:22px">We studied the detailers winning attention in your area. Here's the pattern.</p>
+
+  <div class="vs r" style="margin-top:8px">
+    <div class="col them">
+      <div class="h">Typical competitor</div>
+      <div class="li mut"><span class="ck g">✓</span>Posts the occasional before/after</div>
+      <div class="li mut"><span class="ck r">×</span>No consistent posting rhythm</div>
+      <div class="li mut"><span class="ck r">×</span>Weak hooks — people scroll past</div>
+      <div class="li mut"><span class="ck r">×</span>No clear brand or positioning</div>
+      <div class="li mut"><span class="ck r">×</span>No call-to-action that drives enquiries</div>
+    </div>
+    <div class="col you">
+      <div class="h">Your business with us</div>
+      <div class="li"><span class="ck g">✓</span>15 strategic reels every month</div>
+      <div class="li"><span class="ck g">✓</span>Scroll-stopping hooks on every video</div>
+      <div class="li"><span class="ck g">✓</span>A distinct brand people remember</div>
+      <div class="li"><span class="ck g">✓</span>Positioned as the local industry leader</div>
+      <div class="li"><span class="ck g">✓</span>Every reel built to generate enquiries</div>
+    </div>
+  </div>
+  <p class="kicker r">Here's why that matters.</p>
+</section>
+
+<!-- 7. CONTENT OPPORTUNITY -->
+<section id="opportunity">
+  <div class="eyebrow r">The opportunity</div>
+  <h2 class="sec r">Short-form video is your biggest lever.</h2>
+  <div class="stack" style="margin-top:8px">
+    <div class="card r"><div class="cardtxt" style="font-size:16px;color:var(--ink)">In 2026, people don't Google a detailer first — they discover one on <b>Reels, TikTok and Shorts</b>, then decide who to trust.</div></div>
+    <div class="card r d1"><div class="cardtxt" style="font-size:16px;color:var(--ink)">Detailing is <b>made</b> for this. The transformation is the product. A dirty seat becoming flawless is content people watch to the end — and send to a friend.</div></div>
+    <div class="card r d2"><div class="cardtxt" style="font-size:16px;color:var(--ink)">Every view is a local car owner who could become a booking. <b style="color:var(--acc)">Attention is the funnel.</b> We build the top of it.</div></div>
+  </div>
+</section>
+
+<!-- 8. WHAT CUSTOMERS WANT -->
+<section id="customers">
+  <div class="eyebrow r">Your customers</div>
+  <h2 class="sec r">People don't buy detailing. They buy trust.</h2>
+  <p class="lead r" style="margin-bottom:22px">Handing over a $40k car and $1,500 is a leap of faith. Content is what makes them feel safe taking it.</p>
+  <div class="stack">
+    <div class="card r"><div class="ico">🛡️</div><div class="cardttl">They want proof</div><div class="cardtxt">Real before/afters and real results say more than any claim about "premium products."</div></div>
+    <div class="card r d1"><div class="ico">👁️</div><div class="cardttl">They want to see the work</div><div class="cardtxt">Watching your process build confidence before they ever message you.</div></div>
+    <div class="card r d2"><div class="ico">⭐</div><div class="cardttl">They follow the leader</div><div class="cardtxt">The detailer who looks the most established wins — even in a market full of skilled hands.</div></div>
+    <div class="card r d3"><div class="ico">🚐</div><div class="cardttl">They love the convenience</div><div class="cardtxt">You come to them — driveway, office car park, anywhere in Sydney. "We bring the detailing to you" is a message that sells itself on video.</div></div>
+  </div>
+</section>
+
+<!-- 9. OUR STRATEGY -->
+<section id="strategy">
+  <div class="eyebrow r">Our system</div>
+  <h2 class="sec r">You film. We handle everything else.</h2>
+  <p class="lead r" style="margin-bottom:24px">A done-for-you content engine. Eight moving parts — seven of them are ours.</p>
+
+  <div class="vs r d1">
+    <div class="col you" style="background:linear-gradient(160deg,color-mix(in srgb,var(--a2) 13%,transparent),transparent);border-color:color-mix(in srgb,var(--a2) 32%,transparent)">
+      <div class="h" style="color:var(--a2)">Growth Strategist handles</div>
+      <div class="li"><span class="ck g">✓</span>Market & competitor research</div>
+      <div class="li"><span class="ck g">✓</span>Content ideas & concepts</div>
+      <div class="li"><span class="ck g">✓</span>Scripts & scroll-stopping hooks</div>
+      <div class="li"><span class="ck g">✓</span>Professional editing</div>
+      <div class="li"><span class="ck g">✓</span>Posting & scheduling strategy</div>
+      <div class="li"><span class="ck g">✓</span>Monthly performance reviews</div>
+    </div>
+    <div class="col them">
+      <div class="h">You handle</div>
+      <div class="li"><span class="ck g">✓</span>Filming the clips</div>
+      <div class="li mut" style="margin-top:14px">…and even then, we send you exact shot lists, angle guidance and a simple filming guide. The only skill you need is pointing a camera.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. WORKFLOW -->
+<section id="workflow">
+  <div class="eyebrow r">Monthly workflow</div>
+  <h2 class="sec r">What a month looks like.</h2>
+  <p class="lead r" style="margin-bottom:28px">Simple, predictable, repeatable.</p>
+  <div class="tl r d1">
+    <div class="line"><div class="fill" id="tlfill"></div></div>
+    <div class="step"><div class="num">1</div><div class="wk">Week 1 — Research & scripts</div><div class="ds">We study trends and competitors, then write your concepts, hooks and scripts.</div></div>
+    <div class="step"><div class="num">2</div><div class="wk">Week 2 — You film, we edit</div><div class="ds">You shoot using our shot lists. We turn the raw clips into polished reels.</div></div>
+    <div class="step"><div class="num">3</div><div class="wk">Week 3 — Publish & optimise</div><div class="ds">We post on the right schedule and double down on what's working.</div></div>
+    <div class="step"><div class="num">4</div><div class="wk">Week 4 — Review & plan</div><div class="ds">A clear report on reach and enquiries, plus next month's plan.</div></div>
+  </div>
+</section>
+
+<!-- 11. CONTENT EXAMPLES -->
+<section id="examples">
+  <div class="eyebrow r">Made for you</div>
+  <h2 class="sec r">Three reels we'd shoot first.</h2>
+  <p class="lead r" style="margin-bottom:22px">Real concepts for your mobile detailing business, in our hook → script → CTA format.</p>
+  <div class="stack">
+    <div class="reel r">
+      <div class="top"><span class="tagn">01 · The Transformation</span></div>
+      <div class="body">
+        <div class="row"><div class="lab">Hook</div><div class="val q">"This interior was 90 minutes from looking brand new."</div></div>
+        <div class="row"><div class="lab">Script</div><div class="val">Fast, satisfying cuts of the clean — extraction, steam, the dirt lifting — with quick text on each step. End on a slow pan of the flawless result.</div></div>
+        <div class="row"><div class="lab">CTA</div><div class="val q">"Sydney — your car deserves this. DM 'DETAIL' for a quote."</div></div>
+      </div>
+    </div>
+    <div class="reel r d1">
+      <div class="top"><span class="tagn">02 · The Authority</span></div>
+      <div class="body">
+        <div class="row"><div class="lab">Hook</div><div class="val q">"Don't pay for a ceramic coating until you know this."</div></div>
+        <div class="row"><div class="lab">Script</div><div class="val">Three quick, confident tips most detailers won't share — over b-roll of your work. Positions you as the expert, not a salesperson.</div></div>
+        <div class="row"><div class="lab">CTA</div><div class="val q">"We do it right across Sydney — and we come to you. DM 'COATING.'"</div></div>
+      </div>
+    </div>
+    <div class="reel r d2">
+      <div class="top"><span class="tagn">03 · The Proof</span></div>
+      <div class="body">
+        <div class="row"><div class="lab">Hook</div><div class="val q">"He didn't believe we could make a 2012 ute look new."</div></div>
+        <div class="row"><div class="lab">Script</div><div class="val">Before → process montage → final reveal and a genuine reaction. Tag it "real customer, real result."</div></div>
+        <div class="row"><div class="lab">CTA</div><div class="val q">"Booking mobile detailing in Sydney? Send a photo for a same-day quote — we come to you."</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="kicker r">Now picture a month of this.</p>
+</section>
+
+<!-- 12. TRANSFORMATION -->
+<section id="transformation">
+  <div class="eyebrow r">The transformation</div>
+  <h2 class="sec r">Where this takes you.</h2>
+  <div class="trans r d1" style="margin-top:12px">
+    <div class="box now">
+      <div class="t">Today</div>
+      <div class="li mut"><span class="ck r">×</span>A quiet, empty feed</div>
+      <div class="li mut"><span class="ck r">×</span>Invisible when customers search</div>
+      <div class="li mut"><span class="ck r">×</span>Enquiries that depend on word of mouth</div>
+      <div class="li mut"><span class="ck r">×</span>Blending in with every other detailer</div>
+    </div>
+    <div class="arrowdown">↓</div>
+    <div class="box fut">
+      <div class="t">In 90 days</div>
+      <div class="li"><span class="ck g">✓</span>A feed that looks established and premium</div>
+      <div class="li"><span class="ck g">✓</span>Showing up where buyers discover detailers</div>
+      <div class="li"><span class="ck g">✓</span>A steady stream of inbound enquiries</div>
+      <div class="li"><span class="ck g">✓</span>Known as a leading name in Sydney detailing</div>
+    </div>
+  </div>
+  <p class="lead r d2" style="margin-top:20px;text-align:center">One note, honestly: <b style="color:var(--ink)">we generate the leads and enquiries</b> — closing them into bookings stays in your hands. We fill the top of the funnel; you do what you do best.</p>
+</section>
+
+<!-- 13. INVESTMENT -->
+<section id="pricing">
+  <div class="eyebrow r">The investment</div>
+  <h2 class="sec r">Three plans. One recommendation.</h2>
+  <p class="lead r" style="margin-bottom:24px">Value first: one extra detailing booking a month more than covers your plan. Everything after that is profit.</p>
+
+  <div class="stack">
+    <div class="price r">
+      <div class="pn">Ignite</div><div class="pd">Get visible</div>
+      <div class="amt"><span class="cur">₹</span><span class="big">30,000</span><span class="per">/ month</span></div>
+      <div class="note"> </div>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>8 reels per month</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>Concept, script, editing & posting</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>Instagram</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>Monthly report</li>
+      </ul>
+    </div>
+
+    <div class="price best r d1">
+      <div class="pn">Accelerate</div><div class="pd">Become the brand</div>
+      <div class="amt"><span class="cur">₹</span><span class="big">45,000</span><span class="per">/ month</span></div>
+      <div class="note">on a 3-month plan · ₹50,000 monthly</div>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg><b>15 reels per month</b></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>Full competitor & trend system</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>Industry-leader positioning</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>Instagram + Facebook + YouTube</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>Filming support & shot lists</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>Enquiry-focused CTAs & reporting</li>
+      </ul>
+    </div>
+
+    <div class="price r d2">
+      <div class="pn">Dominate</div><div class="pd">Own the market</div>
+      <div class="amt"><span class="cur">₹</span><span class="big">85,000</span><span class="per">/ month</span></div>
+      <div class="note"> </div>
+      <ul>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>20–25 reels per month</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>Everything in Accelerate</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>+ TikTok & testimonial content</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>Ad-ready creative</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#36e0d4" stroke-width="2" stroke-linecap="round"/></svg>Fortnightly strategy calls</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead r d3" style="text-align:center;margin-top:22px;font-size:15px">Most detailing brands start with <b style="color:var(--acc)">Accelerate</b> — enough volume to build momentum, with a 3-month plan that saves ₹5,000 a month.</p>
+</section>
+
+<!-- 14. FAQ -->
+<section id="faq">
+  <div class="eyebrow r">Before you ask</div>
+  <h2 class="sec r">Quick answers.</h2>
+  <div class="r d1" style="margin-top:18px">
+    <div class="faq"><button class="q">Do I need to be on camera?<span class="pl">+</span></button><div class="a"><div class="inner">Sometimes, yes — a few clips land best with a face on camera, like a quick intro, a handy tip, or arriving at a job. But most reels are the work itself: the car, the process, the result. We'll always tell you exactly what to film, so it's never a guessing game.</div></div></div>
+    <div class="faq"><button class="q">What if I don't have time to film?<span class="pl">+</span></button><div class="a"><div class="inner">Filming takes minutes, not hours — you capture short clips while you're already working. We send exact shot lists so there's no guesswork.</div></div></div>
+    <div class="faq"><button class="q">How fast will I see results?<span class="pl">+</span></button><div class="a"><div class="inner">Reach and engagement usually move within weeks. Enquiries build as your library of content grows — which is why we recommend giving it a 3-month runway.</div></div></div>
+    <div class="faq"><button class="q">Do you guarantee bookings?<span class="pl">+</span></button><div class="a"><div class="inner">We guarantee the work and the focus: every reel published on time, every one built to get people reaching out. Our job is to keep your enquiries flowing — and together, those conversations become bookings. You'll never run out of opportunities to close.</div></div></div>
+    <div class="faq"><button class="q">Is there a lock-in?<span class="pl">+</span></button><div class="a"><div class="inner">The 3-month plan simply unlocks the better rate and gives the strategy time to compound. We'd rather earn the next month than trap you in it.</div></div></div>
+    <div class="faq"><button class="q">Can I change plans later?<span class="pl">+</span></button><div class="a"><div class="inner">Any time. Start where you're comfortable and scale up as the enquiries come in.</div></div></div>
+  </div>
+</section>
+
+<!-- 15/16. FINAL CTA -->
+<section class="final" id="start">
+  <div class="eyebrow r" style="justify-content:center">Ready when you are</div>
+  <h2 class="r d1">Let's build your mobile detailing business into a brand Sydney remembers.</h2>
+  <p class="lead r d2" style="margin-bottom:6px">Two simple steps: accept the proposal, then book a 30-minute kickoff call. We'll have your first content plan ready within days.</p>
+  <div class="urg r d2"><span class="ping"></span>We take a limited number of detailing brands per area — so we never work with your direct competitors.</div>
+  <div class="cta-inline r d3">
+    <div class="cta-row stack">
+      <a href="https://calendly.com/dhasseoanalyst/30min" target="_blank" rel="noopener" class="btn btn-primary">Book your kickoff call <span class="arr">→</span></a>
+      <a href="mailto:dhasseoanalyst@gmail.com?subject=Accepting%20the%20proposal" class="btn btn-ghost" id="accept">Accept proposal</a>
+    </div>
+  </div>
+</section>
+
+<div class="foot">
+  Prepared for your mobile detailing business · Sydney, NSW &nbsp;·&nbsp; Growth Strategist<br>
+  <a href="mailto:dhasseoanalyst@gmail.com" style="color:var(--acc);text-decoration:none">dhasseoanalyst@gmail.com</a> &nbsp;·&nbsp; <a href="https://calendly.com/dhasseoanalyst/30min" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:none">Book a call</a><br>
+  <span style="opacity:.6">Confidential proposal</span>
+</div>
+</div>
+
+<!-- FLOATING CTA -->
+<div class="float" id="float"><div class="inner"><a href="https://calendly.com/dhasseoanalyst/30min" target="_blank" rel="noopener" class="btn btn-primary">Book your kickoff call <span class="arr">→</span></a></div></div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* progress + float */
+  var prog=document.getElementById('prog'), pct=document.getElementById('pct'), float=document.getElementById('float');
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    var p=max>0?(h.scrollTop||document.body.scrollTop)/max:0; p=Math.min(1,Math.max(0,p));
+    prog.style.width=(p*100)+'%'; pct.textContent=Math.round(p*100)+'%';
+    if(p>0.4) float.classList.add('show'); else float.classList.remove('show');
+  }
+  var ticking=false;
+  window.addEventListener('scroll',function(){ if(!ticking){requestAnimationFrame(function(){onScroll();ticking=false;});ticking=true;} },{passive:true});
+  onScroll();
+
+  /* theme toggle */
+  var tog=document.getElementById('tog');
+  tog.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    if(cur==='light'){document.documentElement.removeAttribute('data-theme');tog.textContent='☾';}
+    else{document.documentElement.setAttribute('data-theme','light');tog.textContent='☀';}
+  });
+
+  /* reveal */
+  var rs=document.querySelectorAll('.r');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    rs.forEach(function(el){io.observe(el);});
+  } else { rs.forEach(function(el){el.classList.add('in');}); }
+  setTimeout(function(){rs.forEach(function(el){el.classList.add('in');});},2500); // safety
+
+  /* counters */
+  function animateCount(el){
+    var target=parseFloat(el.getAttribute('data-target'))||0;
+    var pre=el.getAttribute('data-prefix')||'', suf=el.getAttribute('data-suffix')||'';
+    if(reduce){el.textContent=pre+target.toLocaleString()+suf;return;}
+    var start=null, dur=1400;
+    function step(ts){ if(!start)start=ts; var t=Math.min(1,(ts-start)/dur);
+      var eased=1-Math.pow(1-t,3); var v=Math.round(target*eased);
+      el.textContent=pre+v.toLocaleString()+suf; if(t<1)requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var counters=document.querySelectorAll('[data-target]');
+  if('IntersectionObserver' in window){
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){animateCount(e.target);cio.unobserve(e.target);}});},{threshold:0.5});
+    counters.forEach(function(c){cio.observe(c);});
+  } else { counters.forEach(animateCount); }
+
+  /* timeline fill */
+  var tl=document.querySelector('.tl'), fill=document.getElementById('tlfill'), steps=document.querySelectorAll('.step');
+  function tlScroll(){
+    if(!tl)return; var r=tl.getBoundingClientRect(), vh=window.innerHeight;
+    var prog=(vh*0.7 - r.top)/(r.height); prog=Math.min(1,Math.max(0,prog));
+    fill.style.height=(prog*100)+'%';
+    steps.forEach(function(s,i){ var sr=s.getBoundingClientRect(); if(sr.top<vh*0.72)s.classList.add('in'); });
+  }
+  window.addEventListener('scroll',function(){requestAnimationFrame(tlScroll);},{passive:true}); tlScroll();
+
+  /* faq */
+  document.querySelectorAll('.faq').forEach(function(f){
+    var b=f.querySelector('button'), a=f.querySelector('.a');
+    b.addEventListener('click',function(){
+      var open=f.classList.contains('open');
+      f.classList.toggle('open');
+      a.style.maxHeight=open?null:(a.querySelector('.inner').offsetHeight+'px');
+    });
+  });
+
+  /* accept confirmation */
+  var acc=document.getElementById('accept');
+  if(acc) acc.addEventListener('click',function(){ setTimeout(function(){acc.textContent='Thanks — see you on the call ✓';},50); });
+
+  /* smooth anchor scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){ var t=document.querySelector(a.getAttribute('href')); if(t){e.preventDefault(); t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});} });
+  });
+})();
+</script>
